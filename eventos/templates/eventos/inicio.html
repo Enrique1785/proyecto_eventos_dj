@@ -17,7 +17,11 @@
     {% for evento in eventos %}
       <div class="col-md-6 col-lg-4">
         <div class="card h-100">
-          <div class="card-body">
+        {% if evento.imagen %}
+         <img src="{{ evento.imagen.url }}" class="card-img-top" alt="{{ evento.titulo }}" style="height:180px;object-fit:cover">
+        {% endif %}
+
+        <div class="card-body">
             <a class="badge text-bg-success text-decoration-none mb-2" href="{% url 'eventos:categoria' evento.categoria.pk %}">{{ evento.categoria }}</a>
             <h3 class="h5 card-title">
               <a class="link-body-emphasis text-decoration-none" href="{% url 'eventos:detalle' evento.pk %}">{{ evento.titulo }}</a>
